@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iframe - Receptor de Datos</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 20px;
+      background: #1a1a1a;
+      color: #e0e0e0;
+      margin: 0;
+    }
+    .container {
+      max-width: 100%;
+      background: #2d2d2d;
+      padding: 20px;
+      border-radius: 6px;
+    }
+    h1 {
+      color: #4CAF50;
+      font-size: 24px;
+      margin-top: 0;
+    }
+    .status {
+      background: #333;
+      padding: 15px;
+      border-radius: 4px;
+      margin: 15px 0;
+      border-left: 4px solid #4CAF50;
+    }
+    .loading {
+      color: #ffd700;
+    }
+    .error {
+      color: #f44336;
+    }
+    #output {
+      background: #1e1e1e;
+      padding: 15px;
+      border-radius: 4px;
+      margin-top: 15px;
+      border: 1px solid #444;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin: 5px 5px 5px 0;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .log {
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      margin: 5px 0;
+      color: #b0b0b0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📡 Iframe Receptor</h1>
+    <p><strong>Origen:</strong> <code>http://localhost:3001</code></p>
+    
+    <div class="status">
+      <strong>Estado:</strong> <span id="status">🟡 Esperando datos del host...</span>
+    </div>
+
+    <div id="output">
+      <p>No se han recibido datos aún.</p>
+    </div>
+
+    <button id="clearDataButton">🗑️ Limpiar datos</button>
+  </div>
+
+  <script type="module" src="/main.js"></script>
+
+  <script>
+    // Notificar listo
+    window.addEventListener('DOMContentLoaded', () => {
+      // Enviar notificación inicial
+      window.parent.postMessage({ type: 'IFRAME_READY' }, 'http://localhost:3000');
+
+      // Configurar botón de limpiar datos
+      const clearDataButton = document.getElementById('clearDataButton');
+      if (!clearDataButton) return;
+      clearDataButton.addEventListener('click', () => {
+        window.receivedData = null;
+        document.getElementById('output').innerHTML = '<p>No se han recibido datos aún.</p>';
+        document.getElementById('status').innerHTML = '🟡 Esperando datos del host...';
+        console.log('🗑️ Datos limpiados')
+      });
+    });
+  </script>
+</body>
+</html>

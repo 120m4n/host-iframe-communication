@@ -1,0 +1,11 @@
+host/node_modules/
+host/dist/
+host/.env
+host/.env.local
+host/.env.development.local
+
+iframe/node_modules/
+iframe/dist/
+iframe/.env
+iframe/.env.local
+iframe/.env.development.local

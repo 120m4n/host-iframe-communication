@@ -1,0 +1,16 @@
+{
+  "name": "comunicacion-fragmentada",
+  "version": "1.0.0",
+  "description": "comunicacion host-iframe",
+  "type": "module",
+  "author": "120m4n.sg@gmail.com",
+  "license": "ISC",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vite": "^6.0.7"
+  }
+}
